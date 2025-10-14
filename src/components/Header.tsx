@@ -1,19 +1,29 @@
-import { Search, Bell, User, ChevronDown, Sun, Moon } from "lucide-react";
+import { Search, Bell, User, ChevronDown, Sun, Moon, Menu } from "lucide-react";
 import { useTheme } from "next-themes";
 
 interface HeaderProps {
   title: string;
+  onMenuClick: () => void;
 }
 
-const Header = ({ title }: HeaderProps) => {
+const Header = ({ title, onMenuClick }: HeaderProps) => {
   const { theme, setTheme } = useTheme();
   return (
-    <header className="h-16 bg-background border-b border-border flex items-center justify-between px-6">
-      <h1 className="text-xl font-semibold text-foreground">{title}</h1>
+    <header className="h-16 bg-background border-b border-border flex items-center justify-between px-4 md:px-6">
+      <div className="flex items-center gap-3">
+        {/* Mobile Menu Button */}
+        <button 
+          onClick={onMenuClick}
+          className="md:hidden p-2 hover:bg-secondary rounded-lg transition-colors"
+        >
+          <Menu size={20} className="text-foreground" />
+        </button>
+        <h1 className="text-lg md:text-xl font-semibold text-foreground">{title}</h1>
+      </div>
 
-      <div className="flex items-center gap-4">
-        {/* Search */}
-        <div className="relative">
+      <div className="flex items-center gap-2 md:gap-4">
+        {/* Search - Hidden on mobile */}
+        <div className="relative hidden lg:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
           <input
             type="text"
@@ -41,12 +51,12 @@ const Header = ({ title }: HeaderProps) => {
         </button>
 
         {/* User Menu */}
-        <button className="flex items-center gap-2 hover:bg-secondary rounded-lg px-3 py-2 transition-colors">
+        <button className="flex items-center gap-2 hover:bg-secondary rounded-lg px-2 md:px-3 py-2 transition-colors">
           <div className="w-8 h-8 bg-gradient-to-br from-primary/20 to-info/20 rounded-full flex items-center justify-center border border-primary/30">
             <User size={16} className="text-primary" />
           </div>
-          <span className="text-sm text-foreground">Taha waseem</span>
-          <ChevronDown size={16} className="text-muted-foreground" />
+          <span className="text-sm text-foreground hidden sm:inline">Taha waseem</span>
+          <ChevronDown size={16} className="text-muted-foreground hidden sm:inline" />
         </button>
       </div>
     </header>
