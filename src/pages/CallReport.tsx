@@ -147,9 +147,9 @@ const CallReport = () => {
                   <div className="text-sm text-foreground">08 min</div>
                 </div>
               </div>
-              <button onClick={() => setSelectedRecord(null)} className="text-destructive hover:bg-destructive/10 p-2 rounded-full">
+              {/* <button onClick={() => setSelectedRecord(null)} className="text-destructive hover:bg-destructive/10 p-2 rounded-full">
                 <X size={20} />
-              </button>
+              </button> */}
             </div>
           </DialogHeader>
 

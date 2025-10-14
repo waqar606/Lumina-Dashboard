@@ -55,7 +55,7 @@ const SignIn = () => {
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
         <div className="w-full max-w-md space-y-8">
           {/* Logo */}
-          <div className="flex justify-end mb-8">
+          <div className="flex justify-center mb-8">
             <div className="flex items-center gap-2">
               <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-xl">L</span>
@@ -65,7 +65,7 @@ const SignIn = () => {
           </div>
 
           {/* Sign In Header */}
-          <div className="text-center lg:text-right">
+          <div className="text-center">
             <h1 className="text-4xl font-bold text-foreground mb-3">Sign in</h1>
             <p className="text-muted-foreground max-w-sm mx-auto lg:ml-auto">
               There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
