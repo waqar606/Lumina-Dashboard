@@ -1,10 +1,12 @@
-import { Search, Bell, User, ChevronDown, Sun } from "lucide-react";
+import { Search, Bell, User, ChevronDown, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
 
 interface HeaderProps {
   title: string;
 }
 
 const Header = ({ title }: HeaderProps) => {
+  const { theme, setTheme } = useTheme();
   return (
     <header className="h-16 bg-background border-b border-border flex items-center justify-between px-6">
       <h1 className="text-xl font-semibold text-foreground">{title}</h1>
@@ -21,8 +23,15 @@ const Header = ({ title }: HeaderProps) => {
         </div>
 
         {/* Theme Toggle */}
-        <button className="p-2 hover:bg-secondary rounded-lg transition-colors">
-          <Sun size={20} className="text-foreground" />
+        <button 
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          className="p-2 hover:bg-secondary rounded-lg transition-colors"
+        >
+          {theme === "dark" ? (
+            <Sun size={20} className="text-foreground" />
+          ) : (
+            <Moon size={20} className="text-foreground" />
+          )}
         </button>
 
         {/* Notifications */}
