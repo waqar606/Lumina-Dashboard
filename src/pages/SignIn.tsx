@@ -15,72 +15,62 @@ const SignIn = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-background via-background to-primary/5 flex">
+    <div className="min-h-screen bg-[url('background.png')] bg-cover bg-center flex">
       {/* Left Side - Bot Illustration */}
-      <div className="hidden lg:flex lg:w-[80%] items-center justify-center p-12 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-info/10"></div>
-        
-        {/* Decorative elements */}
-        <div className="absolute top-20 left-20 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-20 w-40 h-40 bg-info/5 rounded-full blur-3xl"></div>
+      <div className="hidden lg:flex lg:w-[65%] items-center justify-center p-12 relative overflow-hidden">
         
         {/* Bot illustration */}
         <div className="relative z-10 flex flex-col items-center">
           <div className="relative mb-8">
-            {/* Floating icons */}
-            <div className="absolute -top-12 -left-12 w-16 h-16 bg-primary rounded-2xl flex items-center justify-center animate-float shadow-lg shadow-primary/50">
-              <span className="text-2xl">💬</span>
+            {/* Floating icons - repositioned */}
+            <div className="absolute -top-16 -left-20 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#00ff88]/50">
+              <span className="text-3xl">💬</span>
             </div>
-            <div className="absolute -top-8 -right-16 w-16 h-16 bg-primary rounded-2xl flex items-center justify-center animate-float shadow-lg shadow-primary/50" style={{ animationDelay: "0.5s" }}>
-              <span className="text-2xl">🎤</span>
+            <div className="absolute -top-16 -right-20 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#00ff88]/50" style={{ animationDelay: "0.5s" }}>
+              <span className="text-3xl">🎤</span>
             </div>
-            <div className="absolute -bottom-8 -left-16 w-16 h-16 bg-primary rounded-2xl flex items-center justify-center animate-float shadow-lg shadow-primary/50" style={{ animationDelay: "1s" }}>
-              <span className="text-2xl">👤</span>
+            <div className="absolute top-20 -right-28 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#00ff88]/50" style={{ animationDelay: "1s" }}>
+              <span className="text-3xl">👤</span>
             </div>
 
-            {/* Bot avatar */}
+            {/* Bot avatar - larger */}
             <div className="flex items-center justify-center">
-              {/* <div className="text-8xl">🤖</div> */}
-              <img src="Bot.png" alt="" className="w-60 h-60"/>
+              <img src="Bot.png" alt="" className="w-80 h-80"/>
             </div>
           </div>
 
-          {/* Bot message */}
-          <div className="bg-gradient-to-r from-info/90 to-primary/90 text-black px-8 py-4 rounded-full shadow-xl border border-primary/20">
-            <p className="text-lg font-medium">How can I help you?...</p>
+          {/* Bot message - updated styling */}
+          <div className="bg-[#03002e] text-white px-10 py-3 w-[120%] rounded-full shadow-2xl border-2 border-[#0088ff]">
+            <p className="text-xl font-medium">How can I help you?...</p>
           </div>
         </div>
       </div>
 
       {/* Right Side - Sign In Form */}
-      <div className="w-full lg:w-[30%] flex items-center justify-center p-8 bg-transparent backdrop-blur-none">
-        <div className="w-full max-w-md space-y-8">
+      <div className="w-full lg:w-[35%] flex items-center justify-center p-8 lg:p-12 bg-black/40 backdrop-blur-sm">
+        <div className="w-full max-w-md space-y-6">
           {/* Logo */}
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-6">
             <div className="flex items-center gap-2">
-              <img src="logo.png" alt="" />
-              {/* <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">L</span>
-              </div>
-              <span className="text-2xl font-bold text-foreground">Lumina</span> */}
+              <img src="logo.png" alt="" className="h-50"/>
             </div>
           </div>
 
           {/* Sign In Header */}
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-foreground mb-3">Sign in</h1>
-            <p className="text-muted-foreground max-w-sm mx-auto lg:ml-auto">
+            <h1 className="text-5xl font-bold text-white mb-4">Sign in</h1>
+            <p className="text-gray-300 text-sm leading-relaxed">
               There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSignIn} className="space-y-6">
+          <form onSubmit={handleSignIn} className="space-y-5 pt-4">
             <div>
               <Input
                 type="text"
                 placeholder="User name/Email*"
-                className="bg-secondary/50 border-border text-foreground placeholder:text-muted-foreground h-12"
+                className="bg-[#1a1a1a] border-[#333] text-white placeholder:text-gray-500 h-14 rounded-full px-6 focus:border-[#00ff88] focus:ring-1 focus:ring-[#00ff88]"
               />
             </div>
 
@@ -88,37 +78,37 @@ const SignIn = () => {
               <Input
                 type={showPassword ? "text" : "password"}
                 placeholder="Password*"
-                className="bg-secondary/50 border-border text-foreground placeholder:text-muted-foreground h-12 pr-12"
+                className="bg-[#1a1a1a] border-[#333] text-white placeholder:text-gray-500 h-14 rounded-full px-6 pr-14 focus:border-[#00ff88] focus:ring-1 focus:ring-[#00ff88]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
               >
                 {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
               </button>
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pt-2">
               <div className="flex items-center gap-2">
-                <Checkbox id="remember" />
-                <label htmlFor="remember" className="text-sm text-foreground cursor-pointer">
+                <Checkbox id="remember" className="border-gray-500 data-[state=checked]:bg-[#00ff88] data-[state=checked]:border-[#00ff88]" />
+                <label htmlFor="remember" className="text-sm text-white cursor-pointer">
                   Remember me?
                 </label>
               </div>
-              <a href="#" className="text-sm text-foreground hover:text-primary transition-colors underline">
+              <a href="#" className="text-sm text-white hover:text-[#00ff88] transition-colors underline">
                 Forgot Password?
               </a>
             </div>
 
-            <Button type="submit" className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base">
+            <Button type="submit" className="w-full h-14 bg-[#29db07] hover:bg-[#00dd77] text-black font-semibold text-base rounded-full mt-6">
               Sign In
             </Button>
 
-            <div className="text-center">
-              <span className="text-sm text-foreground">
+            <div className="text-center pt-2">
+              <span className="text-sm text-white">
                 Don't have an account?{" "}
-                <a href="#" className="text-foreground hover:text-primary transition-colors underline font-medium">
+                <a href="#" className="text-white hover:text-[#00ff88] transition-colors underline font-medium">
                   Sign up now
                 </a>
               </span>

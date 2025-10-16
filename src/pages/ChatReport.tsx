@@ -203,7 +203,7 @@ const ChatReport = () => {
           <div className="flex flex-1 overflow-hidden">
             {/* Left Side - User Info Card */}
             <div className="w-80 border-r border-border bg-muted/30 p-3 flex flex-col">
-              <div className="rounded-lg p-6 space-y-4 h-[100%] bg-[#161b1d]">
+              <div className="rounded-lg p-6 space-y-4 h-[100%]">
                 <div>
                   <div className="text-xs text-muted-foreground mb-1">
                     User Name
