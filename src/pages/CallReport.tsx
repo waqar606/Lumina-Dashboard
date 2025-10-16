@@ -63,42 +63,81 @@ const CallReport = () => {
             <table className="w-full">
               <thead className="border-b border-border">
                 <tr className="text-left">
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Customer Name</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Start Date/Time</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Duration</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Handled By</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Type</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Status</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">CSAT</th>
-                  <th className="px-4 py-3 text-sm font-semibold text-foreground">Escalated</th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Customer Name
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Start Date/Time
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Duration
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Handled By
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Type
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Status
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    CSAT
+                  </th>
+                  <th className="px-4 py-3 text-sm font-semibold text-foreground">
+                    Escalated
+                  </th>
                   <th className="px-4 py-3 text-sm font-semibold text-foreground"></th>
                 </tr>
               </thead>
               <tbody>
                 {callRecords.map((record) => (
-                  <tr key={record.id} className="border-b border-border hover:bg-secondary/30 transition-colors">
-                    <td className="px-4 py-3 text-sm text-foreground">{record.customerName}</td>
-                    <td className="px-4 py-3 text-sm text-foreground">{record.startDateTime}</td>
-                    <td className="px-4 py-3 text-sm text-foreground">{record.duration}</td>
+                  <tr
+                    key={record.id}
+                    className="border-b border-border hover:bg-secondary/30 transition-colors"
+                  >
+                    <td className="px-4 py-3 text-sm text-foreground">
+                      {record.customerName}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-foreground">
+                      {record.startDateTime}
+                    </td>
+                    <td className="px-4 py-3 text-sm text-foreground">
+                      {record.duration}
+                    </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center">
                           <User size={14} className="text-muted-foreground" />
                         </div>
-                        <span className="text-sm text-foreground">{record.handledBy}</span>
+                        <span className="text-sm text-foreground">
+                          {record.handledBy}
+                        </span>
                       </div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2 text-success">
                         <Phone size={14} className="text-success" />
-                        <span className="text-sm text-foreground">{record.type}</span>
+                        <span className="text-sm text-foreground">
+                          {record.type}
+                        </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-foreground">{record.status}</td>
+                    <td className="px-4 py-3 text-sm text-foreground">
+                      {record.status}
+                    </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-0.5">
                         {Array.from({ length: 4 }).map((_, i) => (
-                          <Star key={i} size={14} className={i < record.csat ? "fill-warning text-warning" : "text-muted"} />
+                          <Star
+                            key={i}
+                            size={14}
+                            className={
+                              i < record.csat
+                                ? "fill-warning text-warning"
+                                : "text-muted"
+                            }
+                          />
                         ))}
                       </div>
                     </td>
@@ -125,103 +164,88 @@ const CallReport = () => {
 
       {/* Detail Dialog */}
       <Dialog open={!!selectedRecord} onOpenChange={() => setSelectedRecord(null)}>
-        <DialogContent className="max-w-4xl max-h-[80vh] overflow-hidden flex flex-col bg-card">
-          <DialogHeader className="border-b border-border pb-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <Filter size={20} className="text-primary" />
-                <div>
-                  <div className="text-sm text-muted-foreground">User Name</div>
-                  <div className="font-semibold text-foreground">Sara Malik</div>
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">User Email</div>
-                  <div className="text-sm text-foreground">Saramalik123@gmail.com</div>
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">User Phone</div>
-                  <div className="text-sm text-foreground">0331-0226702</div>
-                </div>
-                <div>
-                  <div className="text-sm text-muted-foreground">Duration</div>
-                  <div className="text-sm text-foreground">08 min</div>
-                </div>
-              </div>
-              {/* <button onClick={() => setSelectedRecord(null)} className="text-destructive hover:bg-destructive/10 p-2 rounded-full">
-                <X size={20} />
-              </button> */}
-            </div>
-          </DialogHeader>
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
+        {/* Header */}
+       
 
-          <div className="flex-1 overflow-y-auto py-6 px-4">
-            <div className="space-y-4 max-w-3xl mx-auto">
-              {selectedRecord?.recordings.map((recording) => (
-                <div key={recording.id} className="bg-secondary/50 rounded-lg p-4 flex items-center gap-4">
-                  <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
-                    <User size={20} className="text-muted-foreground" />
+        <div className="flex flex-1 overflow-hidden">
+          {/* Left Side - User Info */}
+          <div className="w-80 bg-muted/30 border-r border-border p-6">
+            <div className="space-y-4 ">
+              <div>
+                <label className="text-xs text-muted-foreground">User Name</label>
+                <p className="text-sm font-medium text-foreground">Sara Malik</p>
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground">User Email</label>
+                <p className="text-sm font-medium text-foreground">Saramalik123@gmail.com</p>
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground">User Phone</label>
+                <p className="text-sm font-medium text-foreground">0331-0226702</p>
+              </div>
+              <div>
+                <label className="text-xs text-muted-foreground">Duration</label>
+                <p className="text-sm font-medium text-foreground">08 min</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side - Recordings */}
+          <div className="flex-1 flex flex-col py-4">
+            {/* Recordings List */}
+            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+              {selectedRecord?.recordings.map((recording, index) => (
+                <div key={recording.id} className="bg-muted/30 rounded-lg p-4 flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center">
+                    <User className="w-6 h-6 text-muted-foreground" />
                   </div>
+                  
                   <button
                     onClick={() => setPlayingId(playingId === recording.id ? null : recording.id)}
-                    className="text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
+                    className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors"
                   >
-                    {playingId === recording.id ? <Pause size={20} /> : <Play size={20} />}
+                    {playingId === recording.id ? (
+                      <Pause className="w-5 h-5 text-foreground" />
+                    ) : (
+                      <Play className="w-5 h-5 text-foreground ml-0.5" />
+                    )}
                   </button>
-                  <div className="flex-1 flex items-center gap-3">
-                    {/* Waveform visualization */}
-                    <div className="flex-1 flex items-center gap-0.5 h-12">
-                      {Array.from({ length: 60 }).map((_, i) => {
-                        const height = Math.random() * 100;
-                        return (
+
+                  <div className="flex-1">
+                    <div className="relative h-12 bg-muted rounded flex items-center px-2">
+                      <div className="absolute inset-0 flex items-center justify-center gap-0.5">
+                        {Array(60).fill(0).map((_, i) => (
                           <div
                             key={i}
-                            className="flex-1 bg-primary/70 rounded-full transition-all"
-                            style={{ height: `${height}%`, minWidth: "2px" }}
+                            className="w-0.5 bg-foreground/30 rounded"
+                            style={{ 
+                              height: `${Math.random() * 60 + 20}%`,
+                              opacity: i < 8 ? 1 : 0.3
+                            }}
                           />
-                        );
-                      })}
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex flex-col items-end text-xs text-muted-foreground flex-shrink-0">
+                    <div className="flex justify-between mt-1 text-xs text-muted-foreground">
                       <span>{recording.timestamp}</span>
                       <span>{recording.duration}</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
+
+                  <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center">
                     <span className="text-lg">🤖</span>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="border-t border-border pt-4 flex items-center justify-between">
-            <div className="flex items-center gap-4 text-sm">
-              <span className="text-muted-foreground">Sara Malik</span>
-              <span className="text-muted-foreground">15-Sep 10:45 AM</span>
-              <span className="text-muted-foreground">08 Min</span>
-              <div className="flex items-center gap-2">
-                <User size={16} className="text-muted-foreground" />
-                <span className="text-foreground">Bot</span>
-              </div>
-              <div className="flex items-center gap-2 text-success">
-                <Phone size={14} className="text-success" />
-                <span className="text-foreground">Incoming/Outgoing</span>
-              </div>
-              <span className="text-foreground">Call Completed</span>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="flex gap-0.5">
-                {Array.from({ length: 4 }).map((_, i) => (
-                  <Star key={i} size={16} className="fill-warning text-warning" />
-                ))}
-              </div>
-              <Check size={18} className="text-success" />
-              <Button variant="outline" size="sm">
-                View Detail
-              </Button>
-            </div>
+            {/* Footer */}
+            
           </div>
-        </DialogContent>
-      </Dialog>
+        </div>
+      </DialogContent>
+    </Dialog>
     </DashboardLayout>
   );
 };

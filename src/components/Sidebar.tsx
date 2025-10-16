@@ -1,5 +1,16 @@
 import { NavLink } from "react-router-dom";
-import { Home, FileText, Users, Megaphone, Phone, Server, Lock, LogOut, ChevronRight, X } from "lucide-react";
+import {
+  Home,
+  FileText,
+  Users,
+  Megaphone,
+  Phone,
+  Server,
+  Lock,
+  LogOut,
+  ChevronRight,
+  X,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 
 interface SidebarProps {
@@ -14,72 +25,65 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
-      isActive ? "text-primary bg-secondary/50" : "text-foreground/80 hover:text-foreground hover:bg-secondary/30"
+      isActive
+        ? "text-primary bg-secondary/50"
+        : "text-foreground/80 hover:text-foreground hover:bg-secondary/30"
     }`;
 
   const subNavLinkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 px-4 py-2 pl-12 text-sm transition-colors ${
-      isActive ? "text-primary bg-secondary/50" : "text-foreground/60 hover:text-foreground hover:bg-secondary/30"
+      isActive
+        ? "text-primary bg-secondary/50"
+        : "text-foreground/60 hover:text-foreground hover:bg-secondary/30"
     }`;
+
+  // Icon color style
+  const iconStyle = { color: "#2eff00" };
 
   return (
     <>
       {/* Mobile Overlay */}
       {isOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-background/80 backdrop-blur-sm z-40 md:hidden"
           onClick={onClose}
         />
       )}
-      
+
       {/* Sidebar */}
-      <aside className={`
+      <aside
+        className={`
         fixed md:sticky top-0 left-0 z-50 md:z-auto
         w-64 bg-sidebar border-r border-sidebar-border flex flex-col h-screen
         transition-transform duration-300 ease-in-out
-        ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-      `}>
+        ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+      `}
+      >
         {/* Logo */}
-        <div className="p-6 border-b border-sidebar-border">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">L</span>
-              </div>
-              <span className="text-xl font-semibold text-foreground">Lumina</span>
-            </div>
-            {/* Close button for mobile */}
-            <button 
-              onClick={onClose}
-              className="md:hidden p-2 hover:bg-secondary rounded-lg transition-colors"
-            >
-              <X size={20} className="text-foreground" />
-            </button>
-          </div>
+        <div className="pb-6 flex justify-start">
+           <img src="logo.png" alt=""  className="max-w-[140px] h-auto"/>
         </div>
 
         {/* Bot Avatar */}
         <div className="p-6 flex justify-center">
-          <div className="w-20 h-20 bg-gradient-to-br from-secondary to-card rounded-full border-2 border-primary/30 flex items-center justify-center">
-            <div className="text-3xl">🤖</div>
-          </div>
+            <img src="Bot.png" alt=""  className="max-w-[80px] h-auto"/>
         </div>
 
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto">
           <NavLink to="/" end className={navLinkClass}>
-            <Home size={18} />
+            <Home size={18} style={iconStyle} />
             <span>Home</span>
           </NavLink>
 
@@ -88,31 +92,52 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
               onClick={() => setReportsOpen(!reportsOpen)}
               className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:text-foreground hover:bg-secondary/30 transition-colors"
             >
-              <FileText size={18} />
+              <FileText size={18} style={iconStyle} />
               <span className="flex-1 text-left">Reports</span>
-              <ChevronRight size={16} className={`transition-transform ${reportsOpen ? "rotate-90" : ""}`} />
+              <ChevronRight
+                size={16}
+                style={iconStyle}
+                className={`transition-transform ${
+                  reportsOpen ? "rotate-90" : ""
+                }`}
+              />
             </button>
             {reportsOpen && (
               <div>
-                <NavLink to="/reports/balance-recharge" className={subNavLinkClass}>
+                <NavLink
+                  to="/reports/balance-recharge"
+                  className={subNavLinkClass}
+                >
                   Balance recharge history
                 </NavLink>
-                <NavLink to="/reports/outgoing-call" className={subNavLinkClass}>
+                <NavLink
+                  to="/reports/outgoing-call"
+                  className={subNavLinkClass}
+                >
                   Outgoing call detail report
                 </NavLink>
                 <NavLink to="/reports/chat" className={subNavLinkClass}>
                   Chat Report
                 </NavLink>
-                <NavLink to="/reports/agent-chat-summary" className={subNavLinkClass}>
+                <NavLink
+                  to="/reports/agent-chat-summary"
+                  className={subNavLinkClass}
+                >
                   Agent Chat Summary
                 </NavLink>
-                <NavLink to="/reports/incoming-call" className={subNavLinkClass}>
+                <NavLink
+                  to="/reports/incoming-call"
+                  className={subNavLinkClass}
+                >
                   Incoming call detail report
                 </NavLink>
                 <NavLink to="/reports/callify" className={subNavLinkClass}>
                   Callify call Detail report
                 </NavLink>
-                <NavLink to="/reports/campaign-summary" className={subNavLinkClass}>
+                <NavLink
+                  to="/reports/campaign-summary"
+                  className={subNavLinkClass}
+                >
                   Campaign summary report
                 </NavLink>
               </div>
@@ -124,9 +149,15 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
               onClick={() => setUsersOpen(!usersOpen)}
               className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:text-foreground hover:bg-secondary/30 transition-colors"
             >
-              <Users size={18} />
+              <Users size={18} style={iconStyle} />
               <span className="flex-1 text-left">Users</span>
-              <ChevronRight size={16} className={`transition-transform ${usersOpen ? "rotate-90" : ""}`} />
+              <ChevronRight
+                size={16}
+                style={iconStyle}
+                className={`transition-transform ${
+                  usersOpen ? "rotate-90" : ""
+                }`}
+              />
             </button>
           </div>
 
@@ -135,29 +166,35 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
               onClick={() => setCampaignOpen(!campaignOpen)}
               className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:text-foreground hover:bg-secondary/30 transition-colors"
             >
-              <Megaphone size={18} />
+              <Megaphone size={18} style={iconStyle} />
               <span className="flex-1 text-left">Campaign</span>
-              <ChevronRight size={16} className={`transition-transform ${campaignOpen ? "rotate-90" : ""}`} />
+              <ChevronRight
+                size={16}
+                style={iconStyle}
+                className={`transition-transform ${
+                  campaignOpen ? "rotate-90" : ""
+                }`}
+              />
             </button>
           </div>
 
           <NavLink to="/calls" className={navLinkClass}>
-            <Phone size={18} />
+            <Phone size={18} style={iconStyle} />
             <span>Calls</span>
           </NavLink>
 
           <NavLink to="/trunk-master" className={navLinkClass}>
-            <Server size={18} />
+            <Server size={18} style={iconStyle} />
             <span>Trunk Master</span>
           </NavLink>
 
           <NavLink to="/msisdn-block" className={navLinkClass}>
-            <Lock size={18} />
+            <Lock size={18} style={iconStyle} />
             <span>MSISDN Block</span>
           </NavLink>
 
           <NavLink to="/logout" className={navLinkClass}>
-            <LogOut size={18} />
+            <LogOut size={18} style={iconStyle} />
             <span>Logout</span>
           </NavLink>
         </nav>
