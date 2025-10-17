@@ -279,7 +279,7 @@ const ChatReport = () => {
         open={!!selectedRecord}
         onOpenChange={() => setSelectedRecord(null)}
       >
-        <DialogContent className="max-w-7xl w-[95vw] sm:w-full max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
+        <DialogContent className="max-w-5xl w-[95vw] sm:w-full max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
           <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
             {/* Left Side - User Info Card */}
             <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-border bg-muted/30 p-3 flex flex-col">
@@ -324,7 +324,7 @@ const ChatReport = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
               {/* Chat Messages Area */}
               <div className="flex-1 overflow-y-auto p-3 sm:p-6 bg-muted/30">
-                <div className="space-y-3 sm:space-y-4 max-w-4xl">
+                <div className="space-y-3 sm:space-y-4 max-w-4xl mt-3">
                   {selectedRecord?.messages.map((message) => (
                     <div
                       key={message.id}
