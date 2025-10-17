@@ -24,7 +24,7 @@ const Header = ({ title, onMenuClick }: HeaderProps) => {
       <div className="flex items-center gap-2 md:gap-4">
         {/* Search - Hidden on mobile */}
         <div className="relative hidden lg:block">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18}  color="#2dfa3c"/>
           <input
             type="text"
             placeholder="Search..."
@@ -46,7 +46,7 @@ const Header = ({ title, onMenuClick }: HeaderProps) => {
 
         {/* Notifications */}
         <button className="p-2 hover:bg-secondary rounded-lg transition-colors relative">
-          <Bell size={20} className="text-foreground" />
+          <Bell size={20} className="text-foreground" color="#2dfa3c"/>
           <span className="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
         </button>
 

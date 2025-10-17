@@ -139,7 +139,7 @@ const ChatReport = () => {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center">
-                          <User size={14} className="text-muted-foreground" />
+                          <img src="/Bot.png" alt="Bot" className="w-12 h-auto"/>
                         </div>
                         <span className="text-sm text-foreground">
                           {record.handledBy}
@@ -173,7 +173,7 @@ const ChatReport = () => {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <Check size={18} className="text-success" />
+                      <Check size={18} className="text-success" strokeWidth={4} />
                     </td>
                     <td className="px-4 py-3">
                       <Button

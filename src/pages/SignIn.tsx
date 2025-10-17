@@ -21,34 +21,36 @@ const SignIn = () => {
         
         {/* Bot illustration */}
         <div className="relative z-10 flex flex-col items-center">
-          <div className="relative mb-8">
-            {/* Floating icons - repositioned */}
-            <div className="absolute -top-16 -left-20 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#00ff88]/50">
+          <div className="relative">
+            {/* Floating icons - repositioned to match design */}
+            <div className="absolute -top-12 -left-24 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50">
               <span className="text-3xl">💬</span>
             </div>
-            <div className="absolute -top-16 -right-20 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#00ff88]/50" style={{ animationDelay: "0.5s" }}>
+            <div className="absolute -top-16 -right-16 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50" style={{ animationDelay: "0.5s" }}>
               <span className="text-3xl">🎤</span>
             </div>
-            <div className="absolute top-20 -right-28 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#00ff88]/50" style={{ animationDelay: "1s" }}>
+            <div className="absolute top-28 -right-24 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50" style={{ animationDelay: "1s" }}>
               <span className="text-3xl">👤</span>
             </div>
 
-            {/* Bot avatar - larger */}
+            {/* Bot avatar */}
             <div className="flex items-center justify-center">
               <img src="Bot.png" alt="" className="w-80 h-80"/>
             </div>
-          </div>
 
-          {/* Bot message - updated styling */}
-          <div className="bg-[#03002e] text-white px-10 py-3 w-[120%] rounded-full shadow-2xl border-2 border-[#0088ff]">
-            <p className="text-xl font-medium">How can I help you?...</p>
+            {/* Bot message - positioned to touch robot bottom */}
+            <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-[140%]">
+              <div className="bg-[#000008] text-white px-8 py-4 rounded-full shadow-2xl border-2 border-[#0088ff]">
+                <p className="text-lg font-medium text-start">How can I help you?...</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Right Side - Sign In Form */}
-      <div className="w-full lg:w-[35%] flex items-center justify-center p-8 lg:p-12 bg-black/40 backdrop-blur-sm">
-        <div className="w-full max-w-md space-y-6">
+      <div className="w-full lg:w-[35%] flex items-center justify-center px-8 py-12 lg:px-16 lg:py-16 bg-black/40 backdrop-blur-sm">
+        <div className="w-full max-w-md space-y-6 px-4">
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <div className="flex items-center gap-2">
@@ -57,15 +59,15 @@ const SignIn = () => {
           </div>
 
           {/* Sign In Header */}
-          <div className="text-center">
-            <h1 className="text-5xl font-bold text-white mb-4">Sign in</h1>
-            <p className="text-gray-300 text-sm leading-relaxed">
+          <div className="text-center mb-2">
+            <h1 className="text-5xl font-bold text-white mb-6">Sign in</h1>
+            <p className="text-gray-300 text-sm leading-relaxed px-2">
               There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
             </p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSignIn} className="space-y-5 pt-4">
+          <form onSubmit={handleSignIn} className="space-y-6 pt-6">
             <div>
               <Input
                 type="text"
@@ -101,11 +103,11 @@ const SignIn = () => {
               </a>
             </div>
 
-            <Button type="submit" className="w-full h-14 bg-[#29db07] hover:bg-[#00dd77] text-black font-semibold text-base rounded-full mt-6">
+            <Button type="submit" className="w-full h-14 bg-[#29db07] hover:bg-[#05b002] text-black font-semibold text-base rounded-full mt-8">
               Sign In
             </Button>
 
-            <div className="text-center pt-2">
+            <div className="text-center pt-4">
               <span className="text-sm text-white">
                 Don't have an account?{" "}
                 <a href="#" className="text-white hover:text-[#00ff88] transition-colors underline font-medium">

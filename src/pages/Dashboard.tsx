@@ -145,6 +145,8 @@ const Dashboard = () => {
                     outerRadius={90}
                     paddingAngle={2}
                     dataKey="value"
+                    label={({ value }) => `${value}%`}
+                    labelLine={true}
                   >
                     {pieData.map((entry, index) => (
                       <Cell

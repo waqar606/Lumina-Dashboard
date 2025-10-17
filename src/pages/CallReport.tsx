@@ -21,6 +21,7 @@ interface CallRecording {
   id: number;
   duration: string;
   timestamp: string;
+  isIncoming: boolean; 
 }
 
 const CallReport = () => {
@@ -38,11 +39,11 @@ const CallReport = () => {
     csat: 4,
     escalated: true,
     recordings: [
-      { id: 1, duration: "17:12", timestamp: "0:20" },
-      { id: 2, duration: "17:12", timestamp: "0:07" },
-      { id: 3, duration: "17:12", timestamp: "0:07" },
-      { id: 4, duration: "17:12", timestamp: "0:20" },
-      { id: 5, duration: "17:12", timestamp: "0:07" },
+      { id: 1, duration: "17:12", timestamp: "0:20", isIncoming: true },
+      { id: 2, duration: "17:12", timestamp: "0:07", isIncoming: false },
+      { id: 3, duration: "17:12", timestamp: "0:07", isIncoming: false },
+      { id: 4, duration: "17:12", timestamp: "0:20", isIncoming: true },
+      { id: 5, duration: "17:12", timestamp: "0:07", isIncoming: false },
     ],
   }));
 
@@ -108,7 +109,7 @@ const CallReport = () => {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center">
-                          <User size={14} className="text-muted-foreground" />
+                          <img src="/Bot.png" alt="Bot" className="w-12 h-auto"/>
                         </div>
                         <span className="text-sm text-foreground">
                           {record.handledBy}
@@ -142,7 +143,7 @@ const CallReport = () => {
                       </div>
                     </td>
                     <td className="px-4 py-3">
-                      <Check size={18} className="text-success" />
+                      <Check size={18} className="text-success" strokeWidth={4}/>
                     </td>
                     <td className="px-4 py-3">
                       <Button
@@ -164,88 +165,104 @@ const CallReport = () => {
 
       {/* Detail Dialog */}
       <Dialog open={!!selectedRecord} onOpenChange={() => setSelectedRecord(null)}>
-      <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
-        {/* Header */}
-       
-
-        <div className="flex flex-1 overflow-hidden">
-          {/* Left Side - User Info */}
-          <div className="w-80 bg-muted/30 border-r border-border p-6">
-            <div className="space-y-4 ">
-              <div>
-                <label className="text-xs text-muted-foreground">User Name</label>
-                <p className="text-sm font-medium text-foreground">Sara Malik</p>
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground">User Email</label>
-                <p className="text-sm font-medium text-foreground">Saramalik123@gmail.com</p>
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground">User Phone</label>
-                <p className="text-sm font-medium text-foreground">0331-0226702</p>
-              </div>
-              <div>
-                <label className="text-xs text-muted-foreground">Duration</label>
-                <p className="text-sm font-medium text-foreground">08 min</p>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
+          <div className="flex flex-1 overflow-hidden">
+            {/* Left Side - User Info */}
+            <div className="w-80 bg-muted/30 border-r border-border p-6">
+              <div className="space-y-4">
+                <div>
+                  <label className="text-xs text-muted-foreground">User Name</label>
+                  <p className="text-sm font-medium text-foreground">Sara Malik</p>
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground">User Email</label>
+                  <p className="text-sm font-medium text-foreground">Saramalik123@gmail.com</p>
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground">User Phone</label>
+                  <p className="text-sm font-medium text-foreground">0331-0226702</p>
+                </div>
+                <div>
+                  <label className="text-xs text-muted-foreground">Duration</label>
+                  <p className="text-sm font-medium text-foreground">08 min</p>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Right Side - Recordings */}
-          <div className="flex-1 flex flex-col py-4">
-            {/* Recordings List */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
-              {selectedRecord?.recordings.map((recording, index) => (
-                <div key={recording.id} className="bg-muted/30 rounded-lg p-4 flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center">
-                    <User className="w-6 h-6 text-muted-foreground" />
-                  </div>
-                  
-                  <button
-                    onClick={() => setPlayingId(playingId === recording.id ? null : recording.id)}
-                    className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors"
+            {/* Right Side - Recordings */}
+            <div className="flex-1 flex flex-col py-4">
+              {/* Recordings List */}
+              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                {selectedRecord?.recordings.map((recording) => (
+                  <div
+                    key={recording.id}
+                    className={`flex items-start gap-3 ${
+                      recording.isIncoming ? "flex-row" : "flex-row-reverse"
+                    }`}
                   >
-                    {playingId === recording.id ? (
-                      <Pause className="w-5 h-5 text-foreground" />
-                    ) : (
-                      <Play className="w-5 h-5 text-foreground ml-0.5" />
-                    )}
-                  </button>
+                    {/* Avatar */}
+                    <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
+                      {recording.isIncoming ? (
+                        <User className="w-6 h-6 text-muted-foreground" />
+                      ) : (
+                        <img src="/Bot.png" alt="Bot" className="w-9 h-9"/>
+                      )}
+                    </div>
 
-                  <div className="flex-1">
-                    <div className="relative h-12 bg-muted rounded flex items-center px-2">
-                      <div className="absolute inset-0 flex items-center justify-center gap-0.5">
-                        {Array(60).fill(0).map((_, i) => (
-                          <div
-                            key={i}
-                            className="w-0.5 bg-foreground/30 rounded"
-                            style={{ 
-                              height: `${Math.random() * 60 + 20}%`,
-                              opacity: i < 8 ? 1 : 0.3
-                            }}
-                          />
-                        ))}
+                    {/* Voice Message Container */}
+                    <div
+                      className={`flex items-center gap-3 bg-muted/40 rounded-2xl px-4 py-3 max-w-[70%] ${
+                        recording.isIncoming ? "rounded-tl-none" : "rounded-tr-none"
+                      }`}
+                    >
+                      {/* Play/Pause Button */}
+                      <button
+                        onClick={() =>
+                          setPlayingId(playingId === recording.id ? null : recording.id)
+                        }
+                        className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors flex-shrink-0"
+                      >
+                        {playingId === recording.id ? (
+                          <Pause className="w-5 h-5 text-foreground" />
+                        ) : (
+                          <Play className="w-5 h-5 text-foreground ml-0.5" />
+                        )}
+                      </button>
+
+                      {/* Waveform */}
+                      <div className="flex-1 min-w-[200px]">
+                        <div className="relative h-10 flex items-center">
+                          <div className="flex items-center justify-start gap-0.5 w-full">
+                            {Array(40)
+                              .fill(0)
+                              .map((_, i) => (
+                                <div
+                                  key={i}
+                                  className={`w-1 rounded-full transition-all ${
+                                    playingId === recording.id && i < 10
+                                      ? "bg-primary"
+                                      : "bg-foreground/30"
+                                  }`}
+                                  style={{
+                                    height: `${Math.random() * 24 + 8}px`,
+                                  }}
+                                />
+                              ))}
+                          </div>
+                        </div>
+                        <div className="flex justify-between mt-1 text-xs text-muted-foreground">
+                          <span>{recording.timestamp}</span>
+                          <span>{recording.duration}</span>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex justify-between mt-1 text-xs text-muted-foreground">
-                      <span>{recording.timestamp}</span>
-                      <span>{recording.duration}</span>
-                    </div>
                   </div>
-
-                  <div className="w-10 h-10 rounded-full bg-background flex items-center justify-center">
-                    <span className="text-lg">🤖</span>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-
-            {/* Footer */}
-            
           </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 };
