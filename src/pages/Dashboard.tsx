@@ -69,6 +69,13 @@ const Dashboard = () => {
     "hsl(var(--primary))",
   ];
 
+  const generateWaveformData = () => {
+    const points = 50; // More points for a smoother waveform
+    return Array.from({ length: points }, (_, i) => ({
+      value: Math.random() * 40 + 30 + Math.sin(i * 0.5) * 20, // Creates wave-like patterns
+    }));
+  };
+
   return (
     <DashboardLayout title="Dashboard">
       <div className="space-y-6">
@@ -135,7 +142,19 @@ const Dashboard = () => {
               Dummy Status
             </h3>
             <div className="flex items-center justify-between">
-              <ResponsiveContainer width="50%" height={250}>
+              <div className="space-y-2">
+                {pieData.map((item, index) => (
+                  <div key={index} className="flex items-center gap-2 text-sm">
+                    <div
+                      className="w-3 h-3 rounded-full"
+                      style={{ backgroundColor: COLORS[index] }}
+                    ></div>
+                    <span className="text-foreground">{item.name}</span>
+                    <span className="text-muted-foreground">{item.value}%</span>
+                  </div>
+                ))}
+              </div>
+              <ResponsiveContainer width="62%" height={250}>
                 <PieChart>
                   <Pie
                     data={pieData}
@@ -157,18 +176,7 @@ const Dashboard = () => {
                   </Pie>
                 </PieChart>
               </ResponsiveContainer>
-              <div className="space-y-2">
-                {pieData.map((item, index) => (
-                  <div key={index} className="flex items-center gap-2 text-sm">
-                    <div
-                      className="w-3 h-3 rounded-full"
-                      style={{ backgroundColor: COLORS[index] }}
-                    ></div>
-                    <span className="text-foreground">{item.name}</span>
-                    <span className="text-muted-foreground">{item.value}%</span>
-                  </div>
-                ))}
-              </div>
+              
             </div>
           </div>
 
@@ -263,10 +271,10 @@ const Dashboard = () => {
           </div>
 
           {/* Status & Metrics */}
-          <div className="lg:col-span-1 space-y-6 ">
+          <div className="lg:col-span-1 space-y-6">
             {/* Rate Metrics */}
-            <div className="bg-card border border-border rounded-lg p-4 ">
-              <div className="space-y-6">
+            <div className="bg-card border border-border rounded-lg p-4">
+              <div className="space-y-6 h-[368px]">
                 {rateMetrics.map((metric, index) => (
                   <div
                     key={index}
@@ -276,24 +284,52 @@ const Dashboard = () => {
                         : ""
                     }
                   >
-                    <div className="text-3xl font-bold text-foreground mb-1">
-                      {metric.value}
-                    </div>
-                    <div className="text-sm text-muted-foreground mb-2">
-                      {metric.label}
-                    </div>
-                    <div className="h-12">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <AreaChart data={areaData.slice(0, 4)}>
-                          <Area
-                            type="monotone"
-                            dataKey="value"
-                            stroke="hsl(var(--info))"
-                            fill="hsl(var(--info))"
-                            fillOpacity={0.3}
-                          />
-                        </AreaChart>
-                      </ResponsiveContainer>
+                    <div className="flex items-center gap-4">
+                      {/* Left side - Text content */}
+                      <div className="flex flex-col">
+                        <div className="text-3xl font-bold text-foreground">
+                          {metric.value}
+                        </div>
+                        <div className="text-sm text-muted-foreground whitespace-nowrap">
+                          {metric.label}
+                        </div>
+                      </div>
+
+                      {/* Right side - Waveform */}
+                      <div className="flex-1 h-12">
+                        <ResponsiveContainer width="100%" height="100%">
+                          <AreaChart data={generateWaveformData()}>
+                            <defs>
+                              <linearGradient
+                                id={`gradient-${index}`}
+                                x1="0"
+                                y1="0"
+                                x2="0"
+                                y2="1"
+                              >
+                                <stop
+                                  offset="0%"
+                                  stopColor="hsl(var(--info))"
+                                  stopOpacity={0.8}
+                                />
+                                <stop
+                                  offset="100%"
+                                  stopColor="hsl(var(--info))"
+                                  stopOpacity={0.2}
+                                />
+                              </linearGradient>
+                            </defs>
+                            <Area
+                              type="natural"
+                              dataKey="value"
+                              stroke="hsl(var(--info))"
+                              strokeWidth={2}
+                              fill={`url(#gradient-${index})`}
+                              fillOpacity={1}
+                            />
+                          </AreaChart>
+                        </ResponsiveContainer>
+                      </div>
                     </div>
                   </div>
                 ))}

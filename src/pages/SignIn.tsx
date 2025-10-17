@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Eye, EyeOff } from "lucide-react";
+import { MessageCircle, Mic, User } from "lucide-react";
 
 const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -18,30 +19,36 @@ const SignIn = () => {
     <div className="min-h-screen bg-[url('background.png')] bg-cover bg-center flex">
       {/* Left Side - Bot Illustration */}
       <div className="hidden lg:flex lg:w-[65%] items-center justify-center p-12 relative overflow-hidden">
-        
         {/* Bot illustration */}
         <div className="relative z-10 flex flex-col items-center">
           <div className="relative">
             {/* Floating icons - repositioned to match design */}
             <div className="absolute -top-12 -left-24 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50">
-              <span className="text-3xl">💬</span>
+              <MessageCircle className="w-12 h-12 text-black" />
             </div>
-            <div className="absolute -top-16 -right-16 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50" style={{ animationDelay: "0.5s" }}>
-              <span className="text-3xl">🎤</span>
+            <div
+              className="absolute -top-16 -right-16 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50"
+              style={{ animationDelay: "0.5s" }}
+            >
+              <Mic className="w-12 h-12 text-black" />
             </div>
-            <div className="absolute top-28 -right-24 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50" style={{ animationDelay: "1s" }}>
-              <span className="text-3xl">👤</span>
+            <div
+              className="absolute top-28 -right-24 w-20 h-20 bg-[#29db07] rounded-3xl flex items-center justify-center animate-float shadow-2xl shadow-[#29db07]/50"
+              style={{ animationDelay: "1s" }}
+            >
+              <User className="w-12 h-12 text-black" />
             </div>
-
             {/* Bot avatar */}
             <div className="flex items-center justify-center">
-              <img src="Bot.png" alt="" className="w-80 h-80"/>
+              <img src="Bot.png" alt="" className="w-80 h-80" />
             </div>
 
             {/* Bot message - positioned to touch robot bottom */}
             <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-[140%]">
               <div className="bg-[#000008] text-white px-8 py-4 rounded-full shadow-2xl border-2 border-[#0088ff]">
-                <p className="text-lg font-medium text-start">How can I help you?...</p>
+                <p className="text-lg font-medium text-start">
+                  How can I help you?...
+                </p>
               </div>
             </div>
           </div>
@@ -54,7 +61,7 @@ const SignIn = () => {
           {/* Logo */}
           <div className="flex justify-center mb-6">
             <div className="flex items-center gap-2">
-              <img src="logo.png" alt="" className="h-50"/>
+              <img src="logo.png" alt="" className="h-50" />
             </div>
           </div>
 
@@ -62,7 +69,8 @@ const SignIn = () => {
           <div className="text-center mb-2">
             <h1 className="text-5xl font-bold text-white mb-6">Sign in</h1>
             <p className="text-gray-300 text-sm leading-relaxed px-2">
-              There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration
+              There are many variations of passages of Lorem Ipsum available,
+              but the majority have suffered alteration
             </p>
           </div>
 
@@ -93,24 +101,39 @@ const SignIn = () => {
 
             <div className="flex items-center justify-between pt-2">
               <div className="flex items-center gap-2">
-                <Checkbox id="remember" className="border-gray-500 data-[state=checked]:bg-[#00ff88] data-[state=checked]:border-[#00ff88]" />
-                <label htmlFor="remember" className="text-sm text-white cursor-pointer">
+                <Checkbox
+                  id="remember"
+                  className="border-gray-500 data-[state=checked]:bg-[#00ff88] data-[state=checked]:border-[#00ff88]"
+                />
+                <label
+                  htmlFor="remember"
+                  className="text-sm text-white cursor-pointer"
+                >
                   Remember me?
                 </label>
               </div>
-              <a href="#" className="text-sm text-white hover:text-[#00ff88] transition-colors underline">
+              <a
+                href="#"
+                className="text-sm text-white hover:text-[#00ff88] transition-colors underline"
+              >
                 Forgot Password?
               </a>
             </div>
 
-            <Button type="submit" className="w-full h-14 bg-[#29db07] hover:bg-[#05b002] text-black font-semibold text-base rounded-full mt-8">
+            <Button
+              type="submit"
+              className="w-full h-14 bg-[#29db07] hover:bg-[#05b002] text-black font-semibold text-base rounded-full mt-8"
+            >
               Sign In
             </Button>
 
             <div className="text-center pt-4">
               <span className="text-sm text-white">
                 Don't have an account?{" "}
-                <a href="#" className="text-white hover:text-[#00ff88] transition-colors underline font-medium">
+                <a
+                  href="#"
+                  className="text-white hover:text-[#00ff88] transition-colors underline font-medium"
+                >
                   Sign up now
                 </a>
               </span>

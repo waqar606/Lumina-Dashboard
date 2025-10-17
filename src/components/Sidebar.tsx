@@ -71,7 +71,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       `}
       >
         {/* Logo */}
-        <div className="pb-6 flex justify-start">
+        <div className="pb-1 flex justify-start">
            <img src="logo.png" alt=""  className="max-w-[140px] h-auto"/>
         </div>
 

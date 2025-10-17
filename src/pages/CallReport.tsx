@@ -58,8 +58,8 @@ const CallReport = () => {
           </Button>
         </div>
 
-        {/* Table */}
-        <div className="bg-card border border-border rounded-lg overflow-hidden">
+        {/* Desktop Table - Hidden on mobile */}
+        <div className="hidden md:block bg-card border border-border rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="border-b border-border">
@@ -161,57 +161,138 @@ const CallReport = () => {
             </table>
           </div>
         </div>
+
+        {/* Mobile Card Layout - Visible only on mobile */}
+        <div className="md:hidden space-y-3">
+          {callRecords.map((record) => (
+            <div
+              key={record.id}
+              className="bg-card border border-border rounded-lg p-4 space-y-3"
+            >
+              {/* Customer Name & Status */}
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="font-semibold text-foreground">
+                    {record.customerName}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    {record.startDateTime}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Phone size={12} className="text-success" />
+                  <span className="text-xs text-foreground">{record.type}</span>
+                </div>
+              </div>
+
+              {/* Details Grid */}
+              <div className="grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <p className="text-xs text-muted-foreground">Duration</p>
+                  <p className="text-foreground font-medium">{record.duration}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Status</p>
+                  <p className="text-foreground font-medium">{record.status}</p>
+                </div>
+              </div>
+
+              {/* Handler & CSAT */}
+              <div className="flex items-center justify-between pt-2 border-t border-border">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center overflow-hidden">
+                    <img src="/Bot.png" alt="Bot" className="w-8 h-auto"/>
+                  </div>
+                  <span className="text-sm text-foreground">
+                    {record.handledBy}
+                  </span>
+                </div>
+                
+                <div className="flex items-center gap-3">
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: 4 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        size={12}
+                        className={
+                          i < record.csat
+                            ? "fill-warning text-warning"
+                            : "text-muted"
+                        }
+                      />
+                    ))}
+                  </div>
+                  {record.escalated && (
+                    <Check size={16} className="text-success" strokeWidth={3}/>
+                  )}
+                </div>
+              </div>
+
+              {/* View Detail Button */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full text-xs"
+                onClick={() => setSelectedRecord(record)}
+              >
+                View Detail
+              </Button>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Detail Dialog */}
+      {/* Detail Dialog - Responsive */}
       <Dialog open={!!selectedRecord} onOpenChange={() => setSelectedRecord(null)}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
-          <div className="flex flex-1 overflow-hidden">
+        <DialogContent className="max-w-5xl w-[95vw] sm:w-full max-h-[90vh] overflow-hidden flex flex-col bg-card p-0">
+          <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
             {/* Left Side - User Info */}
-            <div className="w-80 bg-muted/30 border-r border-border p-6">
-              <div className="space-y-4">
+            <div className="w-full md:w-80 bg-muted/30 border-b md:border-b-0 md:border-r border-border p-4 md:p-6">
+              <div className="grid grid-cols-2 md:grid-cols-1 gap-3 md:gap-4">
                 <div>
                   <label className="text-xs text-muted-foreground">User Name</label>
                   <p className="text-sm font-medium text-foreground">Sara Malik</p>
                 </div>
                 <div>
-                  <label className="text-xs text-muted-foreground">User Email</label>
-                  <p className="text-sm font-medium text-foreground">Saramalik123@gmail.com</p>
-                </div>
-                <div>
-                  <label className="text-xs text-muted-foreground">User Phone</label>
-                  <p className="text-sm font-medium text-foreground">0331-0226702</p>
-                </div>
-                <div>
                   <label className="text-xs text-muted-foreground">Duration</label>
                   <p className="text-sm font-medium text-foreground">08 min</p>
+                </div>
+                <div className="col-span-2 md:col-span-1">
+                  <label className="text-xs text-muted-foreground">User Email</label>
+                  <p className="text-sm font-medium text-foreground break-all">
+                    Saramalik123@gmail.com
+                  </p>
+                </div>
+                <div className="col-span-2 md:col-span-1">
+                  <label className="text-xs text-muted-foreground">User Phone</label>
+                  <p className="text-sm font-medium text-foreground">0331-0226702</p>
                 </div>
               </div>
             </div>
 
             {/* Right Side - Recordings */}
-            <div className="flex-1 flex flex-col py-4">
+            <div className="flex-1 flex flex-col py-2 md:py-4">
               {/* Recordings List */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 md:space-y-6">
                 {selectedRecord?.recordings.map((recording) => (
                   <div
                     key={recording.id}
-                    className={`flex items-start gap-3 ${
+                    className={`flex items-start gap-2 sm:gap-3 ${
                       recording.isIncoming ? "flex-row" : "flex-row-reverse"
                     }`}
                   >
                     {/* Avatar */}
-                    <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-muted flex items-center justify-center flex-shrink-0">
                       {recording.isIncoming ? (
-                        <User className="w-6 h-6 text-muted-foreground" />
+                        <User className="w-4 h-4 sm:w-6 sm:h-6 text-muted-foreground" />
                       ) : (
-                        <img src="/Bot.png" alt="Bot" className="w-9 h-9"/>
+                        <img src="/Bot.png" alt="Bot" className="w-6 h-6 sm:w-9 sm:h-9"/>
                       )}
                     </div>
 
                     {/* Voice Message Container */}
                     <div
-                      className={`flex items-center gap-3 bg-muted/40 rounded-2xl px-4 py-3 max-w-[70%] ${
+                      className={`flex items-center gap-2 sm:gap-3 bg-muted/40 rounded-2xl px-3 py-2 sm:px-4 sm:py-3 max-w-[85%] sm:max-w-[70%] ${
                         recording.isIncoming ? "rounded-tl-none" : "rounded-tr-none"
                       }`}
                     >
@@ -220,37 +301,37 @@ const CallReport = () => {
                         onClick={() =>
                           setPlayingId(playingId === recording.id ? null : recording.id)
                         }
-                        className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors flex-shrink-0"
+                        className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-card border border-border flex items-center justify-center hover:bg-accent transition-colors flex-shrink-0"
                       >
                         {playingId === recording.id ? (
-                          <Pause className="w-5 h-5 text-foreground" />
+                          <Pause className="w-4 h-4 sm:w-5 sm:h-5 text-foreground" />
                         ) : (
-                          <Play className="w-5 h-5 text-foreground ml-0.5" />
+                          <Play className="w-4 h-4 sm:w-5 sm:h-5 text-foreground ml-0.5" />
                         )}
                       </button>
 
                       {/* Waveform */}
-                      <div className="flex-1 min-w-[200px]">
-                        <div className="relative h-10 flex items-center">
+                      <div className="flex-1 min-w-[140px] sm:min-w-[200px]">
+                        <div className="relative h-8 sm:h-10 flex items-center">
                           <div className="flex items-center justify-start gap-0.5 w-full">
-                            {Array(40)
+                            {Array(30)
                               .fill(0)
                               .map((_, i) => (
                                 <div
                                   key={i}
-                                  className={`w-1 rounded-full transition-all ${
+                                  className={`w-0.5 sm:w-1 rounded-full transition-all ${
                                     playingId === recording.id && i < 10
                                       ? "bg-primary"
                                       : "bg-foreground/30"
                                   }`}
                                   style={{
-                                    height: `${Math.random() * 24 + 8}px`,
+                                    height: `${Math.random() * 20 + 6}px`,
                                   }}
                                 />
                               ))}
                           </div>
                         </div>
-                        <div className="flex justify-between mt-1 text-xs text-muted-foreground">
+                        <div className="flex justify-between mt-1 text-[10px] sm:text-xs text-muted-foreground">
                           <span>{recording.timestamp}</span>
                           <span>{recording.duration}</span>
                         </div>
