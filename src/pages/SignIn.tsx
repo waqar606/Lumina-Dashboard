@@ -67,7 +67,7 @@ const SignIn = () => {
 
           {/* Sign In Header */}
           <div className="text-center mb-2">
-            <h1 className="text-5xl font-bold text-white mb-6">Sign in</h1>
+            <h1 className="text-3xl font-medium text-white mb-6">Sign in</h1>
             <p className="text-gray-300 text-sm leading-relaxed px-2">
               There are many variations of passages of Lorem Ipsum available,
               but the majority have suffered alteration

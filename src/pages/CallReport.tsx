@@ -271,7 +271,7 @@ const CallReport = () => {
             </div>
 
             {/* Right Side - Recordings */}
-            <div className="flex-1 flex flex-col py-2 md:py-4">
+            <div className="flex-1 flex flex-col py-2 md:py-4 bg-muted/30">
               {/* Recordings List */}
               <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 md:space-y-6">
                 {selectedRecord?.recordings.map((recording) => (
