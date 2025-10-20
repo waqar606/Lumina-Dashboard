@@ -3,6 +3,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Filter, Star, Check, X, User, Play, Pause, Phone } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader } from "@/components/ui/dialog";
+import bot from "@/images/Bot.png";
 
 interface CallRecord {
   id: number;
@@ -109,7 +110,7 @@ const CallReport = () => {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center">
-                          <img src="/Bot.png" alt="Bot" className="w-12 h-auto"/>
+                          <img src= {bot} alt="Bot" className="w-12 h-auto"/>
                         </div>
                         <span className="text-sm text-foreground">
                           {record.handledBy}
