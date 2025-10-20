@@ -214,7 +214,7 @@ const ChatReport = () => {
               <div className="flex items-center justify-between pt-2 border-t border-border">
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center overflow-hidden">
-                    <img src="/Bot.png" alt="Bot" className="w-8 h-auto"/>
+                    <img src={bot} alt="Bot" className="w-8 h-auto"/>
                   </div>
                   <span className="text-sm text-foreground">
                     {record.handledBy}
