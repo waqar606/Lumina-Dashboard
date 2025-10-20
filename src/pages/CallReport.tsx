@@ -202,7 +202,7 @@ const CallReport = () => {
               <div className="flex items-center justify-between pt-2 border-t border-border">
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center overflow-hidden">
-                    <img src="/Bot.png" alt="Bot" className="w-8 h-auto"/>
+                  <img src={bot} alt="Bot" className="w-8 h-auto"/>
                   </div>
                   <span className="text-sm text-foreground">
                     {record.handledBy}
@@ -287,7 +287,7 @@ const CallReport = () => {
                       {recording.isIncoming ? (
                         <User className="w-4 h-4 sm:w-6 sm:h-6 text-muted-foreground" />
                       ) : (
-                        <img src="/Bot.png" alt="Bot" className="w-6 h-6 sm:w-9 sm:h-9"/>
+                        <img src= {bot} alt="Bot" className="w-6 h-6 sm:w-9 sm:h-9"/>
                       )}
                     </div>
 
