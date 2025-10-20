@@ -12,6 +12,8 @@ import {
   X,
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import logo from "../images/logo.png";
+import bot from "../images/Bot.png";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -72,12 +74,12 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       >
         {/* Logo */}
         <div className="pb-1 flex justify-start">
-           <img src="logo.png" alt=""  className="max-w-[140px] h-auto"/>
+           <img src={logo} alt="Logo" className="max-w-[140px] h-auto"/>
         </div>
 
         {/* Bot Avatar */}
         <div className="p-6 flex justify-center">
-            <img src="Bot.png" alt=""  className="max-w-[80px] h-auto"/>
+            <img src={bot} alt="Bot" className="max-w-[80px] h-auto"/>
         </div>
 
         {/* Navigation */}
